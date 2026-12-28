@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block body %}<h1>FoodBridge assistant</h1>
+<div class="card"><p class="bubble bot">Hello! Ask me about donating, food safety, matching, prediction or impact.</p>
+{% for q, a in history %}<p class="bubble me">{{ q }}</p><p class="bubble bot">{{ a.answer }}<small>intent: {{ a.intent }} · similarity {{ a.confidence }}</small></p>{% endfor %}
+<form method="post" class="ask">{% for q, a in history %}<input type="hidden" name="past" value="{{ q }}">{% endfor %}
+<input name="q" placeholder="Type your question" required><button class="btn">Ask</button></form></div>{% endblock %}
