@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block body %}<h1>Smart NGO matching</h1>
+<div class="card"><h3>{{ d.quantity|round|int }} {{ d.unit }} · {{ d.food }} ({{ d.diet }})</h3>
+<p>{{ d.area }} · from {{ d.donor }} · collect before <b>{{ d.safe_until|clock }}</b> · <span class="tag {{ d.status }}">{{ d.status }}</span></p></div>
+{% for m in matches %}<div class="card row"><div class="score">{{ m.score }}<small>score</small></div>
+<div class="grow"><h3>{{ m.name }}</h3><p>{{ m.area }} · {{ m.km }} km · about {{ m.eta }} min to collect · capacity {{ m.capacity }} meals</p></div>
+<form method="post" action="/claim/{{ d.id }}"><input type="hidden" name="ngo" value="{{ m.name }}"><button class="btn">Claim</button></form></div>
+{% else %}<p class="flash">No NGO to show: the food is no longer available, or none can arrive in time.</p>{% endfor %}{% endblock %}

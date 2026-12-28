@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block body %}<h1>Donation listings and tracking</h1>
+<div class="card scroll"><table><tr><th>Food</th><th>Qty</th><th>Area</th><th>Collect before</th><th>Status</th><th>NGO</th><th></th></tr>
+{% for r in rows %}<tr><td>{{ r.food }}<br><small>{{ r.donor }}</small></td><td>{{ r.quantity|round|int }} {{ r.unit }}</td><td>{{ r.area }}</td>
+<td>{{ r.safe_until|clock }}</td><td><span class="tag {{ r.status }}">{{ r.status }}</span></td><td>{{ r.ngo or '-' }}</td>
+<td>{% if r.status == 'Available' %}<a class="btn small" href="/match/{{ r.id }}">Find NGO</a>
+{% elif r.status == 'Claimed' %}<form method="post" action="/collect/{{ r.id }}"><button class="btn small alt">Mark collected</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="7">No donations yet.</td></tr>{% endfor %}</table></div>{% endblock %}
