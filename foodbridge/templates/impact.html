@@ -1,9 +1,0 @@
-{% extends "base.html" %}{% block body %}<h1>Impact dashboard</h1>
-<div class="cards"><div class="card stat"><b>{{ s.collected }}</b>donations collected</div>
-<div class="card stat"><b>{{ s.meals }}</b>meals redistributed</div>
-<div class="card stat"><b>{{ s.kg }}</b>kg food saved (est.)</div>
-<div class="card stat"><b>{{ s.co2 }}</b>kg CO2e avoided (est.)</div></div>
-<div class="card"><h3>Meals collected by area</h3>
-{% for area, meals in by_area %}<div class="bar"><span>{{ area }}</span><div><i style="width:{{ (100 * meals / by_area[0][1])|round }}%"></i></div><em>{{ meals }}</em></div>
-{% else %}<p>No collections yet.</p>{% endfor %}</div>
-<div class="card note">Estimates assume 1 meal = 0.4 kg and about 2.5 kg CO2e per kg of food (derived from FAO, 2013).</div>{% endblock %}
